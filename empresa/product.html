@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detalles del Producto - Funny Boxes</title>
+  <link rel="icon" href="img/logo.png" type="image/png">
+
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: #f6f8ff;
+      margin: 0;
+      color: #333;
+    }
+
+    header {
+      background: linear-gradient(90deg, #ff6b6b, #feca57);
+      color: white;
+      text-align: center;
+      padding: 20px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+
+    nav {
+      background: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+      padding: 10px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #333;
+      font-weight: 600;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: #ff6b6b;
+    }
+
+    .cart-icon {
+      position: relative;
+      cursor: pointer;
+      font-size: 1.3em;
+    }
+
+    .cart-count {
+      position: absolute;
+      top: -8px;
+      right: -10px;
+      background: #ff6b6b;
+      color: white;
+      border-radius: 50%;
+      padding: 3px 7px;
+      font-size: 0.8em;
+      font-weight: bold;
+    }
+
+    .contenedor {
+      max-width: 900px;
+      margin: 40px auto;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      display: flex;
+      flex-wrap: wrap;
+      overflow: hidden;
+    }
+
+    .img-box {
+      flex: 1 1 300px;
+    }
+
+    .img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .info-box {
+      flex: 1 1 400px;
+      padding: 30px;
+    }
+
+    .info-box h2 {
+      font-size: 2em;
+      margin-bottom: 15px;
+    }
+
+    .precio {
+      font-size: 1.6em;
+      color: #ff6b6b;
+      font-weight: bold;
+      margin: 10px 0;
+    }
+
+    .descripcion {
+      margin-bottom: 20px;
+      color: #555;
+      line-height: 1.6;
+    }
+
+    .btn-comprar, .btn-carrito {
+      display: inline-block;
+      background: #1dd1a1;
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      font-size: 1.1em;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s;
+      margin-right: 10px;
+    }
+
+    .btn-comprar:hover, .btn-carrito:hover {
+      background: #10ac84;
+    }
+
+    .back {
+      display: inline-block;
+      margin-top: 25px;
+      text-decoration: none;
+      color: #ff6b6b;
+      font-weight: bold;
+    }
+
+    .whatsapp-float {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #25D366;
+      color: white;
+      border-radius: 50%;
+      font-size: 28px;
+      padding: 14px 17px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+      text-decoration: none;
+      transition: transform 0.2s;
+      z-index: 1000;
+    }
+
+    .whatsapp-float:hover {
+      transform: scale(1.1);
+      background: #1ebe5d;
+    }
+
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🎁 Detalle del Producto</h1>
+  </header>
+
+  <nav>
+    <a href="index.html">Inicio</a>
+    <a href="index.html#productos">Productos</a>
+    <div class="cart-icon" onclick="abrirCarrito()">
+      🛒
+      <span id="cart-count" class="cart-count">0</span>
+    </div>
+  </nav>
+
+  <div class="contenedor">
+    <div class="img-box">
+      <img id="imgProducto" alt="Producto">
+    </div>
+    <div class="info-box">
+      <h2 id="nombreProducto">Producto Misterioso</h2>
+      <div class="precio" id="precioProducto">$0.00</div>
+      <p class="descripcion" id="descripcionProducto"></p>
+      <button class="btn-carrito" id="btnCarrito">Agregar al carrito</button>
+      <button class="btn-comprar" id="btnComprar">Comprar ahora</button><br>
+      <a href="index.html" class="back">← Volver al inicio</a>
+    </div>
+  </div>
+
+  <a href="https://wa.me/5217353432380" target="_blank" class="whatsapp-float" title="Chatea con nosotros por WhatsApp">💬</a>
+
+  <script>
+    // Obtener datos desde la URL
+    const params = new URLSearchParams(window.location.search);
+    const nombre = params.get('producto') || 'Producto Misterioso';
+    const precio = params.get('precio') || '0.00';
+    const img = params.get('img') || 'small box.png';
+
+    // Mostrar los datos del producto
+    document.getElementById('nombreProducto').textContent = nombre;
+    document.getElementById('precioProducto').textContent = `$${precio}`;
+    document.getElementById('imgProducto').src = img;
+
+    // Descripciones personalizadas
+    const descripcion = {
+      "Funny Box Pequeña": "Ideal para comenzar tu aventura misteriosa. Contiene pequeños gadgets, artículos curiosos y sorpresas únicas.",
+      "Funny Box Mediana": "Nuestra caja más equilibrada. Más artículos, más diversión y mejores premios sorpresa.",
+      "Funny Box Premium": "La experiencia definitiva: productos de colección, tecnología y objetos exclusivos solo para verdaderos aventureros."
+    };
+
+    document.getElementById('descripcionProducto').textContent =
+      descripcion[nombre] || "Una caja misteriosa llena de diversión y emoción.";
+
+    // Funciones del carrito
+    function agregarAlCarrito(nombre, precio) {
+      let carrito = JSON.parse(localStorage.getItem('carrito')) || [];
+      carrito.push({ nombre, precio });
+      localStorage.setItem('carrito', JSON.stringify(carrito));
+      actualizarContador();
+      alert(`${nombre} agregado al carrito 🛒`);
+    }
+
+    function actualizarContador() {
+      const carrito = JSON.parse(localStorage.getItem('carrito')) || [];
+      document.getElementById('cart-count').textContent = carrito.length;
+    }
+
+    function abrirCarrito() {
+      window.location.href = 'checkout.html';
+    }
+
+    // Botones
+    document.getElementById('btnCarrito').addEventListener('click', () => {
+      agregarAlCarrito(nombre, parseFloat(precio));
+    });
+
+    document.getElementById('btnComprar').addEventListener('click', () => {
+      window.location.href = `checkout.html?producto=${encodeURIComponent(nombre)}&precio=${precio}`;
+    });
+
+    document.addEventListener('DOMContentLoaded', actualizarContador);
+  </script>
+</body>
+</html>

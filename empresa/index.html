@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Funny Boxes - Mystery Boxes Sorprendentes</title>
+
+  <!-- 🔹 FAVICON -->
+  <link rel="icon" href="img/logo.png" type="image/png">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background: #f6f8ff;
+      color: #333;
+    }
+
+    header {
+      background: linear-gradient(90deg, #ff6b6b, #feca57);
+      color: white;
+      padding: 20px 0;
+      text-align: center;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+
+    header h1 {
+      font-size: 2.5em;
+      letter-spacing: 2px;
+    }
+
+    nav {
+      background: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+      padding: 10px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #333;
+      margin: 0 10px;
+      font-weight: 600;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: #ff6b6b;
+    }
+
+    .cart-icon {
+      position: relative;
+      cursor: pointer;
+      font-size: 1.3em;
+    }
+
+    .cart-count {
+      position: absolute;
+      top: -8px;
+      right: -10px;
+      background: #ff6b6b;
+      color: white;
+      border-radius: 50%;
+      padding: 3px 7px;
+      font-size: 0.8em;
+      font-weight: bold;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 80px 20px;
+      background: url('https://images.unsplash.com/photo-1606813907284-9e7c0f184f04?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      color: white;
+      position: relative;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+    }
+
+    .hero h2, .hero p, .hero button {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero h2 {
+      font-size: 3em;
+      margin-bottom: 15px;
+    }
+
+    .hero p {
+      font-size: 1.2em;
+      margin-bottom: 25px;
+    }
+
+    .hero button {
+      background: #ff6b6b;
+      border: none;
+      color: white;
+      padding: 12px 25px;
+      font-size: 1.1em;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .hero button:hover {
+      background: #ff4757;
+    }
+
+    .productos {
+      padding: 60px 20px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .productos h2 {
+      text-align: center;
+      font-size: 2.2em;
+      margin-bottom: 40px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+    }
+
+    .box {
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      padding: 20px;
+      text-align: center;
+      transition: transform 0.3s;
+    }
+
+    .box:hover {
+      transform: translateY(-5px);
+    }
+
+    .box img {
+      width: 100%;
+      border-radius: 10px;
+      margin-bottom: 15px;
+      cursor: pointer;
+    }
+
+    .box h3 {
+      font-size: 1.4em;
+      margin-bottom: 10px;
+    }
+
+    .precio {
+      font-size: 1.3em;
+      font-weight: bold;
+      color: #ff6b6b;
+      margin-bottom: 10px;
+    }
+
+    .btn-comprar {
+      background: #1dd1a1;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .btn-comprar:hover {
+      background: #10ac84;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: #222;
+      color: #ddd;
+      margin-top: 50px;
+    }
+
+    /* 🔹 Botón flotante WhatsApp */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #25D366;
+      color: white;
+      border-radius: 50%;
+      font-size: 28px;
+      padding: 14px 17px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+      text-decoration: none;
+      transition: transform 0.2s;
+      z-index: 1000;
+    }
+
+    .whatsapp-float:hover {
+      transform: scale(1.1);
+      background: #1ebe5d;
+    }
+
+    @media (max-width: 600px) {
+      .hero h2 {
+        font-size: 2em;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🎁 Funny Boxes 🎉</h1>
+    <p>¡Las mystery boxes más divertidas y sorpresivas de internet!</p>
+  </header>
+
+<nav>
+  <a href="index.html">Inicio</a>
+  <a href="#productos">Productos</a>
+  <a href="about.html">Acerca de</a>
+  <a href="#contacto">Contacto</a>
+
+  <div class="cart-icon" onclick="abrirCarrito()">
+    🛒
+    <span id="cart-count" class="cart-count">0</span>
+  </div>
+</nav>
+
+  <section class="hero">
+    <h2>¡Descubre la emoción de lo inesperado!</h2>
+    <p>Cada caja contiene algo diferente... ¿te atreves a probar suerte?</p>
+    <button onclick="scrollToProductos()">Ver cajas</button>
+  </section>
+
+  <section id="productos" class="productos">
+    <h2>Nuestras Mystery Boxes</h2>
+    <div class="grid">
+      <!-- Caja pequeña -->
+      <div class="box">
+        <img src="small box.png" alt="Funny Box Pequeña" onclick="verProducto('Funny Box Pequeña', 9.99, 'Una caja misteriosa con sorpresas divertidas y gadgets únicos.', 'small box.png')">
+        <h3>Funny Box Pequeña</h3>
+        <p>Una caja misteriosa con sorpresas divertidas y gadgets únicos.</p>
+        <div class="precio">$9.99</div>
+        <button class="btn-comprar" onclick="agregarAlCarrito('Funny Box Pequeña', 9.99)">Agregar al carrito</button>
+      </div>
+
+      <!-- Caja mediana -->
+      <div class="box">
+        <img src="medium box.png" alt="Funny Box Mediana" onclick="verProducto('Funny Box Mediana', 19.99, 'Más sorpresas, más diversión, y una dosis extra de misterio.', 'medium box.png')">
+        <h3>Funny Box Mediana</h3>
+        <p>Más sorpresas, más diversión, y una dosis extra de misterio.</p>
+        <div class="precio">$19.99</div>
+        <button class="btn-comprar" onclick="agregarAlCarrito('Funny Box Mediana', 19.99)">Agregar al carrito</button>
+      </div>
+
+      <!-- Caja premium -->
+      <div class="box">
+        <img src="premium box.png" alt="Funny Box Premium" onclick="verProducto('Funny Box Premium', 39.99, 'La caja suprema: artículos de colección, tecnología y más.', 'premium box.png')">
+        <h3>Funny Box Premium</h3>
+        <p>La caja suprema: artículos de colección, tecnología y más.</p>
+        <div class="precio">$39.99</div>
+        <button class="btn-comprar" onclick="agregarAlCarrito('Funny Box Premium', 39.99)">Agregar al carrito</button>
+      </div>
+    </div>
+  </section>
+
+  <footer id="contacto">
+    <p>© 2025 Funny Boxes | Diseñado con 💖 por Carnalito Dev</p>
+  </footer>
+
+  <!-- 🔹 Botón flotante de WhatsApp -->
+  <a href="https://wa.me/5217353432380" target="_blank" class="whatsapp-float" title="Chatea con nosotros por WhatsApp">💬</a>
+
+  <script>
+    function scrollToProductos() {
+      document.getElementById('productos').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function agregarAlCarrito(nombre, precio) {
+      let carrito = JSON.parse(localStorage.getItem('carrito')) || [];
+      carrito.push({ nombre, precio });
+      localStorage.setItem('carrito', JSON.stringify(carrito));
+      actualizarContador();
+      alert(`${nombre} agregado al carrito 🛒`);
+    }
+
+    function actualizarContador() {
+      const carrito = JSON.parse(localStorage.getItem('carrito')) || [];
+      document.getElementById('cart-count').textContent = carrito.length;
+    }
+
+    function abrirCarrito() {
+      window.location.href = 'checkout.html';
+    }
+
+    // 🔹 Redirigir al producto con su info
+    function verProducto(nombre, precio, descripcion, imagen) {
+      const url = `product.html?producto=${encodeURIComponent(nombre)}&precio=${precio}&descripcion=${encodeURIComponent(descripcion)}&img=${encodeURIComponent(imagen)}`;
+      window.location.href = url;
+    }
+
+    document.addEventListener('DOMContentLoaded', actualizarContador);
+  </script>
+</body>
+</html>

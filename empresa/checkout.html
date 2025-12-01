@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Finalizar Compra - Funny Boxes</title>
+  <link rel="icon" href="img/logo.png" type="image/png">
+
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: #f6f8ff;
+      margin: 0;
+      color: #333;
+    }
+
+    header {
+      background: linear-gradient(90deg, #ff6b6b, #feca57);
+      color: white;
+      text-align: center;
+      padding: 20px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+
+    nav {
+      background: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+      padding: 10px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #333;
+      font-weight: 600;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: #ff6b6b;
+    }
+
+    .checkout-container {
+      max-width: 1000px;
+      margin: 40px auto;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      padding: 40px;
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 40px;
+    }
+
+    h2 {
+      color: #333;
+      margin-bottom: 20px;
+    }
+
+    .cart-items {
+      border-right: 1px solid #eee;
+      padding-right: 30px;
+    }
+
+    .item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid #eee;
+    }
+
+    .item-name {
+      font-weight: 600;
+    }
+
+    .item button {
+      background: none;
+      border: none;
+      color: #ff6b6b;
+      cursor: pointer;
+      font-size: 0.9em;
+      transition: color 0.3s;
+    }
+
+    .item button:hover {
+      color: #e63946;
+    }
+
+    .total {
+      text-align: right;
+      margin-top: 20px;
+      font-size: 1.3em;
+      font-weight: bold;
+      color: #ff6b6b;
+    }
+
+    .btn-clear {
+      display: block;
+      margin-top: 20px;
+      text-align: right;
+      background: #ff6b6b;
+      color: white;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .btn-clear:hover {
+      background: #e63946;
+    }
+
+    .formulario {
+      display: flex;
+      flex-direction: column;
+    }
+
+    label {
+      font-weight: 600;
+      margin-bottom: 5px;
+      margin-top: 15px;
+    }
+
+    input, textarea, select {
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      outline: none;
+      font-size: 1em;
+      transition: border-color 0.3s;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      border-color: #ff6b6b;
+    }
+
+    textarea {
+      resize: none;
+      height: 80px;
+    }
+
+    .btn-finalizar {
+      background: #1dd1a1;
+      color: white;
+      border: none;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 1.1em;
+      margin-top: 25px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .btn-finalizar:hover {
+      background: #10ac84;
+    }
+
+    .vacio {
+      text-align: center;
+      color: #666;
+      font-size: 1.2em;
+      margin-top: 40px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: #222;
+      color: #ddd;
+      margin-top: 50px;
+    }
+
+    .whatsapp-float {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #25D366;
+      color: white;
+      border-radius: 50%;
+      font-size: 28px;
+      padding: 14px 17px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+      text-decoration: none;
+      transition: transform 0.2s;
+      z-index: 1000;
+    }
+
+    .whatsapp-float:hover {
+      transform: scale(1.1);
+      background: #1ebe5d;
+    }
+
+    @media (max-width: 800px) {
+      .checkout-container {
+        grid-template-columns: 1fr;
+        padding: 20px;
+      }
+      .cart-items {
+        border: none;
+        padding-right: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🛒 Finalizar Compra</h1>
+  </header>
+
+  <nav>
+    <a href="index.html">Inicio</a>
+    <a href="index.html#productos">Productos</a>
+  </nav>
+
+  <div class="checkout-container">
+
+    <!-- 🧩 CARRITO -->
+    <div class="cart-items">
+      <h2>Tu carrito</h2>
+      <div id="listaCarrito"></div>
+      <div id="totalCarrito" class="total"></div>
+      <button class="btn-clear" onclick="vaciarCarrito()">Vaciar carrito</button>
+    </div>
+
+    <!-- 🧾 FORMULARIO -->
+    <div class="formulario">
+      <h2>Datos del comprador</h2>
+
+      <label for="nombre">Nombre completo</label>
+      <input type="text" id="nombre" placeholder="Tu nombre" required>
+
+      <label for="correo">Correo electrónico</label>
+      <input type="email" id="correo" placeholder="ejemplo@correo.com" required>
+
+      <label for="direccion">Dirección de envío</label>
+      <textarea id="direccion" placeholder="Calle, número, colonia, ciudad..." required></textarea>
+
+      <label for="pago">Método de pago</label>
+      <select id="pago" onchange="mostrarCamposPago()">
+        <option value="tarjeta">Tarjeta de crédito / débito</option>
+        <option value="transferencia">Transferencia bancaria</option>
+        <option value="paypal">PayPal</option>
+      </select>
+
+      <!-- CONTENEDOR DE CAMPOS DINÁMICOS -->
+      <div id="metodoPagoCampos" style="margin-top:20px;"></div>
+
+      <button class="btn-finalizar" onclick="finalizarCompra()">Finalizar compra</button>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2025 Funny Boxes | Diseñado con 💖 por Carnalito Dev</p>
+  </footer>
+
+  <a href="https://wa.me/5217353432380" target="_blank" class="whatsapp-float">💬</a>
+
+  <script>
+
+    /* 🔹 Cargar carrito */
+    function cargarCarrito() {
+      const carrito = JSON.parse(localStorage.getItem('carrito')) || [];
+      const contenedor = document.getElementById('listaCarrito');
+      const totalContenedor = document.getElementById('totalCarrito');
+      contenedor.innerHTML = '';
+      let total = 0;
+
+      if (carrito.length === 0) {
+        contenedor.innerHTML = '<p class="vacio">Tu carrito está vacío 🛍️</p>';
+        totalContenedor.textContent = '';
+        return;
+      }
+
+      carrito.forEach((item, index) => {
+        const div = document.createElement('div');
+        div.classList.add('item');
+        div.innerHTML = `
+          <span class="item-name">${item.nombre}</span>
+          <span>$${Number(item.precio).toFixed(2)}</span>
+          <button onclick="eliminarItem(${index})">Eliminar</button>
+        `;
+        contenedor.appendChild(div);
+        total += Number(item.precio);
+      });
+
+      totalContenedor.textContent = `Total: $${total.toFixed(2)}`;
+    }
+
+    function eliminarItem(index) {
+      let carrito = JSON.parse(localStorage.getItem('carrito')) || [];
+      carrito.splice(index, 1);
+      localStorage.setItem('carrito', JSON.stringify(carrito));
+      cargarCarrito();
+    }
+
+    function vaciarCarrito() {
+      localStorage.removeItem('carrito');
+      cargarCarrito();
+    }
+
+    /* 🔹 Mostrar campos dinámicos de pago */
+    function mostrarCamposPago() {
+      const metodo = document.getElementById('pago').value;
+      const contenedor = document.getElementById('metodoPagoCampos');
+
+      if (metodo === "tarjeta") {
+        contenedor.innerHTML = `
+          <label>Número de tarjeta</label>
+          <input type="text" id="tarjeta-num" placeholder="0000 0000 0000 0000" maxlength="19">
+
+          <label>Fecha de expiración</label>
+          <input type="month" id="tarjeta-fecha">
+
+          <label>CVV</label>
+          <input type="number" id="tarjeta-cvv" placeholder="123" maxlength="4">
+        `;
+      }
+
+      else if (metodo === "paypal") {
+        contenedor.innerHTML = `
+          <label>Correo de PayPal</label>
+          <input type="email" id="paypal-correo" placeholder="tu@paypal.com">
+        `;
+      }
+
+      else if (metodo === "transferencia") {
+        contenedor.innerHTML = `
+          <div style="background:#f1f1f1; padding:15px; border-radius:8px;">
+            <h3>Datos para transferencia</h3>
+            <p><strong>Banco:</strong> BBVA</p>
+            <p><strong>Nombre:</strong> Funny Boxes SA de CV</p>
+            <p><strong>CLABE:</strong> 012345678901234567</p>
+            <p><strong>Concepto:</strong> Pago de pedido</p>
+          </div>
+        `;
+      }
+    }
+
+    /* 🔹 Finalizar compra */
+    function finalizarCompra() {
+      const nombre = document.getElementById('nombre').value.trim();
+      const correo = document.getElementById('correo').value.trim();
+      const direccion = document.getElementById('direccion').value.trim();
+      const metodo = document.getElementById('pago').value;
+
+      if (!nombre || !correo || !direccion) {
+        alert('Por favor completa todos los campos 📝');
+        return;
+      }
+
+      if (metodo === "tarjeta") {
+        const num = document.getElementById('tarjeta-num').value.trim();
+        const fecha = document.getElementById('tarjeta-fecha').value.trim();
+        const cvv = document.getElementById('tarjeta-cvv').value.trim();
+
+        if (!num || !fecha || !cvv) {
+          alert("Ingresa los datos de tu tarjeta 💳");
+          return;
+        }
+      }
+
+      if (metodo === "paypal") {
+        const paypalCorreo = document.getElementById('paypal-correo').value.trim();
+        if (!paypalCorreo) {
+          alert("Ingresa tu correo de PayPal 💼");
+          return;
+        }
+      }
+
+      alert(`Gracias por tu compra, ${nombre}! 🎉
+Tu pedido será enviado a: ${direccion}
+Método de pago: ${metodo}`);
+
+      localStorage.removeItem('carrito');
+      window.location.href = 'index.html';
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      cargarCarrito();
+      mostrarCamposPago();
+    });
+  </script>
+
+</body>
+</html>
