@@ -249,9 +249,11 @@
   <section id="productos" class="productos">
     <h2>Nuestras Mystery Boxes</h2>
     <div class="grid">
+
       <!-- Caja pequeña -->
       <div class="box">
-        <img src="small box.png" alt="Funny Box Pequeña" onclick="verProducto('Funny Box Pequeña', 9.99, 'Una caja misteriosa con sorpresas divertidas y gadgets únicos.', 'small box.png')">
+        <img src="img/small-box.png" alt="Funny Box Pequeña"
+        onclick="verProducto('Funny Box Pequeña', 9.99, 'Una caja misteriosa con sorpresas divertidas y gadgets únicos.', 'img/small-box.png')">
         <h3>Funny Box Pequeña</h3>
         <p>Una caja misteriosa con sorpresas divertidas y gadgets únicos.</p>
         <div class="precio">$9.99</div>
@@ -260,7 +262,8 @@
 
       <!-- Caja mediana -->
       <div class="box">
-        <img src="medium box.png" alt="Funny Box Mediana" onclick="verProducto('Funny Box Mediana', 19.99, 'Más sorpresas, más diversión, y una dosis extra de misterio.', 'medium box.png')">
+        <img src="img/medium-box.png" alt="Funny Box Mediana"
+        onclick="verProducto('Funny Box Mediana', 19.99, 'Más sorpresas, más diversión, y una dosis extra de misterio.', 'img/medium-box.png')">
         <h3>Funny Box Mediana</h3>
         <p>Más sorpresas, más diversión, y una dosis extra de misterio.</p>
         <div class="precio">$19.99</div>
@@ -269,12 +272,14 @@
 
       <!-- Caja premium -->
       <div class="box">
-        <img src="premium box.png" alt="Funny Box Premium" onclick="verProducto('Funny Box Premium', 39.99, 'La caja suprema: artículos de colección, tecnología y más.', 'premium box.png')">
+        <img src="img/premium-box.png" alt="Funny Box Premium"
+        onclick="verProducto('Funny Box Premium', 39.99, 'La caja suprema: artículos de colección, tecnología y más.', 'img/premium-box.png')">
         <h3>Funny Box Premium</h3>
         <p>La caja suprema: artículos de colección, tecnología y más.</p>
         <div class="precio">$39.99</div>
         <button class="btn-comprar" onclick="agregarAlCarrito('Funny Box Premium', 39.99)">Agregar al carrito</button>
       </div>
+
     </div>
   </section>
 
@@ -307,7 +312,6 @@
       window.location.href = 'checkout.html';
     }
 
-    // 🔹 Redirigir al producto con su info
     function verProducto(nombre, precio, descripcion, imagen) {
       const url = `product.html?producto=${encodeURIComponent(nombre)}&precio=${precio}&descripcion=${encodeURIComponent(descripcion)}&img=${encodeURIComponent(imagen)}`;
       window.location.href = url;
@@ -317,3 +321,5 @@
   </script>
 </body>
 </html>
+
+
